@@ -107,3 +107,19 @@ var dbPool = poolModule.Pool({
 
 module.exports = dbPool;
 ```
+在post.js、user.js和comment.js里面：
+var dbPool = require('./db');
+
+然后将所有:
+
+    mongodb.open(function (err, db) {
+      ...
+      mongodb.close();
+    });
+
+修改为：
+
+    pool.acquire(function (err, mongodb) {
+      ...
+      pool.release(mongodb);
+    });
