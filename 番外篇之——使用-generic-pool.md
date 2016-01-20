@@ -72,3 +72,38 @@
 这里我们使用 `pool.acquire` 去连接池中获取一条可用连接，使用完毕后通过 `pool.release` 释放该连接，而不是 close 掉。
 
 读者可自行完成剩余的修改工作。
+============================
+Colin：
+由于多个模块都用了mongodb的open和close，暂时不知道怎么在多个文件共用这个池，改动的方法是：
+在db.js中，修改成这样：
+`
+var settings = require('../settings'),
+    Db = require('mongodb').Db,
+    Connection = require('mongodb').Connection,
+    Server = require('mongodb').Server,
+    poolModule = require('generic-pool');
+//    module.exports = new Db(settings.db, new Server(settings.host, settings.port),{safe: true});
+
+/*
+用数据库连接池取代频繁的数据库打开和关闭操作
+参考：番外篇之——使用-generic-pool
+*/
+var dbPool = poolModule.Pool({
+  name     : 'mongoPool',
+  create   : function(callback) {
+    var mongodb = new Db(settings.db, new Server(settings.host, settings.port), {safe: true, poolSize: 1});
+    mongodb.open(function (err, db) {
+      callback(err, db);
+    })
+  },
+  destroy  : function(mongodb) {
+    mongodb.close();
+  },
+  max      : 100,
+  min      : 5,
+  idleTimeoutMillis : 30000,
+  log      : false
+});
+
+module.exports = dbPool;
+`
