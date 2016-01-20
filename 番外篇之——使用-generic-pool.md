@@ -76,7 +76,7 @@
 Colin：
 由于多个模块都用了mongodb的open和close，暂时不知道怎么在多个文件共用这个池，改动的方法是：
 在db.js中，修改成这样：
-`
+```
 var settings = require('../settings'),
     Db = require('mongodb').Db,
     Connection = require('mongodb').Connection,
@@ -106,4 +106,4 @@ var dbPool = poolModule.Pool({
 });
 
 module.exports = dbPool;
-`
+```
