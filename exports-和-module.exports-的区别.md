@@ -1,7 +1,7 @@
 我理解的exports 和 module.exports 的区别，欢迎大家吐槽~
 
 为了更好的理解 exports 和 module.exports 的关系，我们先来补点 js 基础。示例：
-
+```
 app.js
 
 var a = {name: 'nswbmw 1'};
@@ -17,8 +17,9 @@ console.log(b);
 var b = {name: 'nswbmw 3'};
 console.log(a);
 console.log(b);
+```
 运行 app.js 结果为：
-
+`
 D:\>node app
 { name: 'nswbmw 1' }
 { name: 'nswbmw 1' }
@@ -28,6 +29,7 @@ D:\>node app
 { name: 'nswbmw 3' }
 
 D:\>
+`
 解释一下：a 是一个对象，b 是对 a 的引用，即 a 和 b 指向同一个对象，即 a 和 b 指向同一块内存地址，所以前两个输出一样。当对 b 作修改时，即 a 和 b 指向同一块内存地址的内容发生了改变，所以 a 也会体现出来，所以第三四个输出一样。当对 b 完全覆盖时，b 就指向了一块新的内存地址（并没有对原先的内存块作修改），a 还是指向原来的内存块，即 a 和 b 不再指向同一块内存，也就是说此时 a 和 b 已毫无关系，所以最后两个输出不一样。
 
 明白了上述例子后，我们进入正题。
